@@ -1,6 +1,5 @@
 """FastAPI entrypoint for the Mini Ticket Tracker starter repo."""
 
-from datetime import datetime, timezone
 from contextlib import asynccontextmanager
 import os
 from pathlib import Path
@@ -44,7 +43,7 @@ def create_app(db_path: Path | None = None) -> FastAPI:
     @application.post("/tickets", response_model=TicketOut, status_code=status.HTTP_201_CREATED)
     def post_ticket(payload: TicketCreate) -> dict:
         """Create a ticket."""
-        created_at = datetime.now(timezone.utc).isoformat()
+        # min_length alone would accept a title made only of spaces.
         if not payload.title.strip():
             raise HTTPException(
                 status_code=status.HTTP_422_UNPROCESSABLE_CONTENT,
